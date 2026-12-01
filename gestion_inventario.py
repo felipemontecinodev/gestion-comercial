@@ -26,21 +26,48 @@ while (True):
 
     match opcion:
         case '1':
+            
+            estado_registro = True
+
             codigo = input("Ingrese código del producto: ")
+
+            if not codigo:
+                print('El codigo es obligatorio')
+                estado_registro = False
+            
             encontrado = [p for p in productos if p["codigo"].lower() == codigo.lower()]
             if encontrado:
-                print("El código ya existe, ingrese otro")
+                print(f"El código {codigo} ya existe, ingrese otro")
                 continue
 
             nombre = input("Ingrese nombre del producto: ")
+
+            if not nombre:
+                print('El nombre del producto es obligatorio')
+                estado_registro = False
+            
             precio = input("Ingrese precio del producto: ")
+
+            if int(precio) <= 0:
+                print('El precio debe ser mayor que 0')
+                estado_registro = False
+ 
             stock = input("Ingrese stock del producto: ")
-            producto = {"codigo": codigo, "nombre": nombre, "precio": precio, "stock": stock}
-            productos.append(producto)
-            print("Producto agregado ✅.")
+
+            if int(stock) <= 0:
+                print('El stock debe ser mayor que 0')
+                estado_registro = False
+
+            if not estado_registro:
+                print('No se puede registrar el producto')
+            else:
+                producto = {"codigo": codigo, "nombre": nombre, "precio": precio, "stock": stock}
+                productos.append(producto)
+                print("Producto agregado ✅.")
         case '2':
             print("----- LISTA DE PRODUCTOS -----")
-            print(productos)
+            for i in range(productos):
+                print(productos[i])
         case '3':
             buscado = input('Ingrese el codigo del producto que busca: ')
             estado = False
